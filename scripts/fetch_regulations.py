@@ -10,25 +10,47 @@ your browser, save it as "Webpage, HTML only" under the file name this script pr
 run the script again: it skips files that are already there.
 """
 
+import gzip
 import json
 import sys
 import urllib.request
+import zlib
 
 from app.regulations import ECFR_TITLES_URL, ECFR_URL, RAW_DIR, SOURCES, build_index
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (label-checker learning project)", "Accept": "*/*"}
+# The eCFR "full" endpoint answers 406 Not Acceptable unless the request allows a compressed
+# reply, so we ask for gzip and unpack it ourselves (urllib doesn't do that for us).
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (label-checker learning project)",
+    "Accept": "*/*",
+    "Accept-Encoding": "gzip, deflate",
+}
+
+
+def decode_body(body: bytes, encoding: str | None) -> str:
+    """Unpack a gzip/deflate reply (if it is one) and read it as UTF-8."""
+    encoding = (encoding or "").lower()
+    if "gzip" in encoding or body[:2] == b"\x1f\x8b":
+        body = gzip.decompress(body)
+    elif "deflate" in encoding:
+        try:
+            body = zlib.decompress(body)
+        except zlib.error:
+            body = zlib.decompress(body, -zlib.MAX_WBITS)  # raw deflate, no header
+    return body.decode("utf-8")  # eCFR says text/xml with no charset: it is UTF-8
 
 
 def get(url: str) -> str:
     request = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8")
+        return decode_body(response.read(), response.headers.get("Content-Encoding"))
 
 
 def latest_title_21_date() -> str:
-    """The eCFR API wants a date; use the newest one it has for title 21."""
+    """The eCFR API wants a date; use title 21's newest issue (a later date is a 404)."""
     titles = json.loads(get(ECFR_TITLES_URL))["titles"]
-    return next(t["up_to_date_as_of"] for t in titles if t["number"] == 21)
+    title = next(t for t in titles if t["number"] == 21)
+    return title.get("latest_issue_date") or title["up_to_date_as_of"]
 
 
 def main() -> int:

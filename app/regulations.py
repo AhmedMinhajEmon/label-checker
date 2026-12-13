@@ -153,7 +153,8 @@ class _PageText(HTMLParser):
         self.in_main = 0
         self.skip = 0
         self.items: list[tuple[str, str]] = []  # (tag, text)
-        self._tag, self._buf = None, []
+        self._tag, self._buf, self._bold = None, [], []
+        self.in_bold = 0
 
     def handle_starttag(self, tag, attrs):
         if tag == "main" or (tag == "div" and ("role", "main") in attrs):
@@ -163,8 +164,12 @@ class _PageText(HTMLParser):
         if tag in self.BLOCKS and self.in_main and not self.skip:
             self._flush()
             self._tag = tag
+        if tag in ("strong", "b"):
+            self.in_bold += 1
 
     def handle_endtag(self, tag):
+        if tag in ("strong", "b") and self.in_bold:
+            self.in_bold -= 1
         if tag in self.BLOCKS:
             self._flush()
         if tag in self.SKIP and self.skip:
@@ -175,22 +180,29 @@ class _PageText(HTMLParser):
     def handle_data(self, data):
         if self._tag and not self.skip:
             self._buf.append(data)
+            if self.in_bold:
+                self._bold.append(data)
 
     def _flush(self):
         text = re.sub(r"\s+", " ", "".join(self._buf)).strip()
-        if self._tag and text:
-            self.items.append((self._tag, text))
-        self._tag, self._buf = None, []
+        bold = re.sub(r"\s+", " ", "".join(self._bold)).strip()
+        tag = self._tag
+        # FAQ pages write each question as a bold-only paragraph: treat it as a heading.
+        if tag == "p" and text and bold == text and text.endswith("?"):
+            tag = "question"
+        if tag and text:
+            self.items.append((tag, text))
+        self._tag, self._buf, self._bold = None, [], []
 
 
 def chunk_fda_page(html: str, source: Source) -> list[Chunk]:
-    """One chunk per heading (h2/h3) section of the page, split further if long."""
+    """One chunk per heading (h2-h4, or a bold FAQ question) section, split further if long."""
     parser = _PageText()
     parser.feed(html)
     parser._flush()
     sections: list[tuple[str, list[str]]] = [(source.title, [])]
     for tag, text in parser.items:
-        if tag in ("h2", "h3"):
+        if tag in ("h2", "h3", "h4", "question"):
             sections.append((text, []))
         else:
             sections[-1][1].append(text)

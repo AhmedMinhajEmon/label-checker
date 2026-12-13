@@ -112,3 +112,17 @@ def test_answer_question_returns_citations(monkeypatch, db):
     assert doc["citations"] == {"enabled": True} and doc["title"] == "21 CFR 701.13(f)"
     assert "output_format" not in calls[0]  # citations can't be combined with structured output
     assert result.cost_usd > 0
+
+
+def test_faq_bold_question_becomes_heading():
+    from app.regulations import SOURCES, chunk_fda_page
+
+    source = next(s for s in SOURCES if s.id == "fda-soap-faq")
+    html = (
+        "<main><p><strong>What if my soap is natural?</strong></p>"
+        "<p>FDA does not define natural, so the same labeling rules apply to it as to"
+        " any other soap.</p><h4>Related Resources</h4>"
+        "<p>A list of links to other pages that explain more about soap.</p></main>"
+    )
+    headings = [c.heading for c in chunk_fda_page(html, source)]
+    assert headings == ["What if my soap is natural?", "Related Resources"]
