@@ -118,8 +118,11 @@ def chunk_ecfr(xml: str, source: Source) -> list[Chunk]:
             last = ""
             for p in paras:
                 m = _PARA_RE.match(p)
-                # "(i)" is a letter only right after "(h)"; otherwise it's roman numeral one.
-                if m and (m[1] != "i" or last == "h") and m[1] != last:
+                # A new top-level paragraph has a LATER letter than the last one. That skips the
+                # deeper italic (a) eCFR nests inside (c). Letters that are also roman numerals,
+                # (i), (v) and (x), only count when they're exactly the next letter.
+                expected = chr(ord(last) + 1) if last else "a"
+                if m and m[1] > last and (m[1] not in "ivx" or m[1] == expected):
                     last = m[1]
                     groups.append((f"({m[1]})", [p]))
                 elif groups:

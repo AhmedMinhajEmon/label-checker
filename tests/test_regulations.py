@@ -126,3 +126,25 @@ def test_faq_bold_question_becomes_heading():
     )
     headings = [c.heading for c in chunk_fda_page(html, source)]
     assert headings == ["What if my soap is natural?", "Related Resources"]
+
+
+def test_nested_italic_and_roman_paragraphs_stay_in_parent():
+    from app.regulations import SOURCES, chunk_ecfr
+
+    source = next(s for s in SOURCES if s.id == "cfr-21-701")
+    filler = " Some words about ingredient names on the label." * 30
+    xml = (
+        '<ECFR><DIV8 N="701.3" TYPE="SECTION"><HEAD>§ 701.3 Designation of ingredients.</HEAD>'
+        f"<P>(a) The label shall bear a declaration.{filler}</P>"
+        f"<P>(b) The declaration shall be prominent.{filler}</P>"
+        "<P>(c) An ingredient shall be identified by:</P>"
+        "<P>(i) CTFA Cosmetic Ingredient Dictionary.</P>"
+        "<P>(<I>a</I>) The following names are not adopted.</P>"
+        "<P>(v) USAN and the USP dictionary of drug names.</P>"
+        "<P>(d) Where a cosmetic is also a drug, list the active ingredients first.</P>"
+        "</DIV8></ECFR>"
+    )
+    cites = [c.citation for c in chunk_ecfr(xml, source)]
+    assert sorted(set(cites)) == [f"21 CFR 701.3({x})" for x in "abcd"]
+    c_text = " ".join(c.text for c in chunk_ecfr(xml, source) if c.citation.endswith("(c)"))
+    assert "not adopted" in c_text and "USAN" in c_text
