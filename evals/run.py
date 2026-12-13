@@ -68,6 +68,8 @@ def run_one(case: EvalCase, repeat: int) -> dict:
         return record
     record["reported"] = sorted({v.rule_id.value for v in result.violations})
     record["violations"] = [v.model_dump(mode="json") for v in result.violations]
+    # Phase 4: what the LLM said before the rules engine, so `report --rules` can compare.
+    record["llm_violations"] = [v.model_dump(mode="json") for v in result.llm_violations]
     record["cost_usd"] = result.usage.cost_usd
     record["latency_ms"] = result.usage.latency_ms
     return record
@@ -125,6 +127,7 @@ def main() -> int:
         "dataset": args.dataset,
         "model": config.MODEL,
         "effort": config.EFFORT,
+        "rules": config.USE_RULES,
         "repeats": args.repeats,
         "note": args.note,
         "seconds": round(time.perf_counter() - started),

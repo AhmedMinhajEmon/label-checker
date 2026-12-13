@@ -4,6 +4,7 @@
     uv run python -m evals.report evals/results/X.json  # one run
     uv run python -m evals.report OLD.json NEW.json     # compare two runs side by side
     uv run python -m evals.report X.json --dataset labels_v1   # re-grade on a newer key
+    uv run python -m evals.report X.json --rules all   # LLM alone vs code alone vs both
 
 Grading happens here, not when the run is made. So if you fix a label in the dataset,
 just re-run this on old results: no need to pay for the checks again.
@@ -128,6 +129,31 @@ def format_comparison(a: dict, sa: Summary, b: dict, sb: Summary) -> str:
     )
 
 
+def format_rules_table(results: dict, dataset: str | None = None) -> str:
+    """One saved run scored three ways: LLM alone, code alone, code + LLM (Phase 4)."""
+    from evals.with_rules import MODES, rescore_text_run
+
+    names = {"off": "LLM only", "only": "code only", "on": "code + LLM"}
+    rows = {m: summarize(grade_results(rescore_text_run(results, m, dataset), dataset))
+            for m in MODES}  # fmt: skip
+    lines = [
+        f"=== Rules engine on {results['run_id']} (dataset {dataset or results['dataset']}) ===",
+        f"  {'':20}" + "".join(f"{names[m]:>12}" for m in MODES),
+    ]
+    for label, get in [
+        ("recall", lambda s: pct(s.recall)),
+        ("precision", lambda s: pct(s.precision)),
+        ("F1", lambda s: pct(s.f1)),
+        ("drug-risk recall", lambda s: pct(s.drug_risk_recall)),
+        ("missed problems", lambda s: str(s.fn)),
+        ("false alarms", lambda s: str(s.fp)),
+        ("perfect checks", lambda s: pct(s.perfect_rate)),
+    ]:
+        lines.append(f"  {label:20}" + "".join(f"{get(rows[m]):>12}" for m in MODES))
+    lines.append("  ('code only' never looks at claims, so its recall is low by design.)")
+    return "\n".join(lines)
+
+
 def newest_result() -> Path:
     files = sorted(RESULTS.glob("*.json"), key=lambda p: p.stat().st_mtime)
     if not files:
@@ -139,17 +165,37 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("results", nargs="*", help="one result file, or two to compare")
     parser.add_argument("--dataset", help="grade against this dataset version instead")
+    parser.add_argument(
+        "--rules",
+        choices=["off", "only", "on", "all"],
+        help="re-score with the Phase 4 rules engine: off = LLM alone, only = code alone, "
+        "on = code + LLM, all = a table of all three (free, no API calls)",
+    )
     args = parser.parse_args()
 
     paths = args.results or [newest_result()]
+    if args.rules == "all":
+        if len(paths) != 1:
+            parser.error("--rules all takes one result file")
+        print(format_rules_table(load_results(paths[0]), args.dataset))
+        return 0
+
+    def load_one(path):
+        results = load_results(path)
+        if args.rules:
+            from evals.with_rules import rescore_text_run
+
+            results = rescore_text_run(results, args.rules, args.dataset)
+        return results
+
     if len(paths) == 1:
-        results = load_results(paths[0])
+        results = load_one(paths[0])
         if args.dataset:
             results["dataset"] = f"{args.dataset} (re-graded; run used {results['dataset']})"
         grades = grade_results(results, args.dataset)
         print(format_report(results, grades, summarize(grades)))
     elif len(paths) == 2:
-        a, b = load_results(paths[0]), load_results(paths[1])
+        a, b = load_one(paths[0]), load_one(paths[1])
         sa, sb = (
             summarize(grade_results(a, args.dataset)),
             summarize(grade_results(b, args.dataset)),

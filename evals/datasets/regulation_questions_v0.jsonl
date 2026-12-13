@@ -1,0 +1,16 @@
+{"qid": "Q01", "question": "Where on the front of the package does the net quantity have to go?", "expect": ["21 CFR 701.13"], "notes": "Bottom 30% of the principal display panel."}
+{"qid": "Q02", "question": "Do I need to give the net weight in both ounces and grams?", "expect": ["21 CFR 701.13", "FDA: Summary of Cosmetics Labeling Requirements"], "notes": "US units are required by FPLA; metric is also required on most consumer goods."}
+{"qid": "Q03", "question": "Should a lotion be labeled by weight or by fluid ounces?", "expect": ["21 CFR 701.13"], "notes": "Liquids in fluid measure, solids and semisolids in weight."}
+{"qid": "Q04", "question": "In what order do the ingredients have to be listed?", "expect": ["21 CFR 701.3"], "notes": "Descending order of predominance."}
+{"qid": "Q05", "question": "Can I write 'may contain' for the colors in my ingredient list?", "expect": ["21 CFR 701.3"], "notes": "Only for color additives across a line of shades."}
+{"qid": "Q06", "question": "Is 'Aqua' alone acceptable instead of water in a US ingredient list?", "expect": ["FDA: Cosmetic Ingredient Names"], "notes": "No: 'Water (Aqua)' is fine, 'Aqua' alone is not."}
+{"qid": "Q07", "question": "What business name and address must be on the label?", "expect": ["21 CFR 701.12"], "notes": "Manufacturer, packer or distributor."}
+{"qid": "Q08", "question": "Can I leave the street address off my label?", "expect": ["21 CFR 701.12"], "notes": "Only if the business is listed in a current city or telephone directory."}
+{"qid": "Q09", "question": "Someone else makes my product. Do I need 'Manufactured for' or 'Distributed by'?", "expect": ["21 CFR 701.12"], "notes": "Qualifying phrase when the named firm isn't the manufacturer."}
+{"qid": "Q10", "question": "When is a bar of soap not regulated as a cosmetic?", "expect": ["21 CFR 701.20", "FDA: Frequently Asked Questions on Soap"], "notes": "True soap: alkali salts of fatty acids, cleaning only, marketed only as soap."}
+{"qid": "Q11", "question": "Does calling my soap moisturizing make it a cosmetic?", "expect": ["FDA: Frequently Asked Questions on Soap"], "notes": "Yes: a cosmetic claim makes it a cosmetic."}
+{"qid": "Q12", "question": "What is the principal display panel?", "expect": ["21 CFR 701.10"], "notes": "The part of the label most likely shown at sale."}
+{"qid": "Q13", "question": "What does the statement of identity have to say?", "expect": ["21 CFR 701.11"], "notes": "Common name, or an appropriately descriptive name."}
+{"qid": "Q14", "question": "Can I just write 'fragrance' instead of naming every fragrance ingredient?", "expect": ["21 CFR 701.3", "FDA: Cosmetic Ingredient Names", "FDA: Summary of Cosmetics Labeling Requirements"], "notes": "Yes, 'fragrance' or 'flavor' may be used."}
+{"qid": "Q15", "question": "What warning is needed if a product's safety has not been substantiated?", "expect": ["21 CFR 740.10"], "notes": "'Warning--The safety of this product has not been determined.'"}
+{"qid": "Q16", "question": "Which products need a warning statement on the label?", "expect": ["21 CFR 740"], "notes": "Part 740 lists them (aerosols, bubble baths, ...)."}

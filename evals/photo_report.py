@@ -3,6 +3,7 @@
     uv run python -m evals.photo_report                      # newest run in results/photos/
     uv run python -m evals.photo_report X.json               # one run, with per-photo detail
     uv run python -m evals.photo_report A.json B.json ...    # compare runs side by side
+    uv run python -m evals.photo_report X.json --rules all   # --check run: LLM vs code vs both
 
 Two questions, two parts of the report:
   1. Reading: did we get the label's words right?  (field-level accuracy, photo_graders.py)
@@ -218,8 +219,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("results", nargs="*", help="one result file, or several to compare")
     parser.add_argument("--dataset", help="grade against this answer-key version instead")
+    parser.add_argument(
+        "--rules",
+        choices=["off", "only", "on", "all"],
+        help="(--check runs) re-score with the Phase 4 rules engine: off = LLM alone, "
+        "only = code alone, on = code + LLM, all = compare the three (free)",
+    )
     args = parser.parse_args()
     paths = args.results or [newest()]
+    if args.rules:
+        from evals.with_rules import MODES, rescore_photo_run
+
+        modes = MODES if args.rules == "all" else (args.rules,)
+        runs = [rescore_photo_run(load(p), m) for p in paths for m in modes]
+        if len(runs) == 1:
+            print(format_photo_report(runs[0], args.dataset))
+        else:
+            print(format_comparison(runs, args.dataset))
+        return 0
     if len(paths) == 1:
         print(format_photo_report(load(paths[0]), args.dataset))
     else:

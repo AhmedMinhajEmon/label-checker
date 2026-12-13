@@ -23,7 +23,7 @@ from app.config import ROOT
 from app.models import RuleId
 
 DATASETS = ROOT / "evals" / "datasets"
-DEFAULT_DATASET = "labels_v0"
+DEFAULT_DATASET = "labels_v2"
 
 # These rules need a photo; a text check should never be expected to report them.
 PHOTO_ONLY = {

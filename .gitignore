@@ -34,3 +34,11 @@ evals/results/
 docs/
 # Built from data/inci/inci_names.csv on first use.
 data/inci/*.sqlite
+# Downloaded by scripts/fetch_regulations.py (re-create with that script).
+data/regulations/
+# Our own questions (no shop data): safe to share.
+!evals/datasets/
+evals/datasets/*
+!evals/datasets/regulation_questions_v0.jsonl
+# Test coverage data
+.coverage

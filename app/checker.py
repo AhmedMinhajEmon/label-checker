@@ -1,7 +1,8 @@
 """check_label_text: paste label text, get a validated CheckResult back.
 
 Flow: build the request -> Claude answers in our JSON schema (structured outputs) ->
-pydantic validates it -> we add cost and latency -> we log one JSON line per check.
+pydantic validates it -> the rules engine checks the same text in code and its sure answers
+replace the LLM's (Phase 4) -> we add cost and latency -> we log one JSON line per check.
 """
 
 import json
@@ -21,6 +22,7 @@ from tenacity import (
 from app import config
 from app.models import CheckResult, CheckUsage, LabelCheck
 from app.prompts import SYSTEM_PROMPT
+from app.rules import merge, run_rules
 
 logger = logging.getLogger("label_checker")
 
@@ -128,6 +130,12 @@ def check_label_text(text: str, context: str | None = None) -> CheckResult:
         attempts=attempts,
     )
     result = CheckResult(**response.parsed_output.model_dump(), usage=usage)
+    result.llm_violations = list(result.violations)
+    if config.USE_RULES:
+        # A context means the text came from a photo: a missing part may just be out of shot.
+        report = run_rules(text, photo=context is not None)
+        result.violations = merge(result.llm_violations, report)
+        result.code_decided = sorted(report.decided)
     _log_check(result, request_id=getattr(response, "_request_id", None), photo=bool(context))
     return result
 
@@ -141,6 +149,8 @@ def _log_check(result: CheckResult, request_id: str | None, photo: bool = False)
         "photo": photo,
         "violations": len(result.violations),
         "rule_ids": sorted({v.rule_id.value for v in result.violations}),
+        "llm_rule_ids": sorted({v.rule_id.value for v in result.llm_violations}),
+        "code_decided": len(result.code_decided),
         **result.usage.model_dump(),
     }
     logger.info(json.dumps(record))

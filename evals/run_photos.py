@@ -102,6 +102,9 @@ def run_one(case: PhotoCase, args) -> dict:
             if args.check and text.strip():
                 result = check_label_text(text, context=OCR_CONTEXT)
                 record["violations"] = [v.model_dump(mode="json") for v in result.violations]
+                record["llm_violations"] = [
+                    v.model_dump(mode="json") for v in result.llm_violations
+                ]
                 record["cost_usd"] = result.usage.cost_usd
             elif args.check:  # OCR found no text at all: same answer as the Claude path
                 record["violations"] = [{"rule_id": "LABEL_NOT_SHOWN"}]
@@ -111,6 +114,10 @@ def run_one(case: PhotoCase, args) -> dict:
                 result = check_label_photo(case.path, **options)
                 reading = result.reading
                 record["violations"] = [v.model_dump(mode="json") for v in result.violations]
+                if result.check is not None:  # Phase 4: the LLM's answer before the rules
+                    record["llm_violations"] = [
+                        v.model_dump(mode="json") for v in result.check.llm_violations
+                    ]
                 record["cost_usd"] = result.cost_usd
             else:
                 reading = read_label(case.path, **options)

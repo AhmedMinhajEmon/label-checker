@@ -81,6 +81,10 @@ def test_returns_valid_check_result(fake_client):
 
     assert isinstance(result, CheckResult)
     assert result.violations[0].rule_id == "CLAIM_DRUG"
+    # Phase 4: the rules engine adds what code is sure of (a balm in fl oz) ...
+    assert "NETQ_WRONG_UNIT" in {v.rule_id for v in result.violations}
+    # ... and the LLM's own answer is kept for evals.
+    assert [v.rule_id for v in result.llm_violations] == ["CLAIM_DRUG"]
     assert result.usage.attempts == 1
     # 1000 in x $4/M + 500 out x $20/M = $0.004 + $0.010
     assert result.usage.cost_usd == pytest.approx(0.014)

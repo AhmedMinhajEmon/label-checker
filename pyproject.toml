@@ -8,6 +8,7 @@ dependencies = [
     "pillow>=13.0.0",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
+    "rapidfuzz>=3.14.7",
     "tenacity>=9.2.1",
 ]
 
@@ -33,6 +34,7 @@ addopts = "-m 'not live'"
 dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.7",
 ]
 ocr = [

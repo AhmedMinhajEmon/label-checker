@@ -20,6 +20,9 @@ MAX_TOKENS = 16000
 READER_MODEL = os.getenv("LABEL_READER_MODEL", "claude-haiku-5-5")
 READER_EFFORT = os.getenv("LABEL_READER_EFFORT", "low")
 
+# Phase 4: deterministic rules (app/rules/) next to the LLM. "off" = LLM only, as in Phase 1-3.
+USE_RULES = os.getenv("LABEL_CHECKER_RULES", "on").lower() != "off"
+
 LOG_DIR = ROOT / "logs"
 
 # US$ per 1M tokens: (input, output, cache read, cache write).

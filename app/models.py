@@ -125,7 +125,13 @@ class CheckUsage(BaseModel):
 
 
 class CheckResult(LabelCheck):
+    """`violations` is the final answer. With the rules engine on (Phase 4) it is code's
+    verdict where code is sure plus the LLM's for everything else; `llm_violations` keeps
+    what the LLM said on its own, and `code_decided` lists the rules code settled."""
+
     usage: CheckUsage
+    llm_violations: list[Violation] = []
+    code_decided: list[RuleId] = []
 
 
 # ---------------------------------------------------------------- Phase 3: reading photos

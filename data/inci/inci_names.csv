@@ -1,0 +1,211 @@
+name,inci_name,kind,note
+water,Water,inci,US label name. EU labels use Aqua; FDA accepts 'Water (Aqua)'
+aqua,Water (Aqua),common,FDA does not accept 'Aqua' alone on a US label: write 'Water (Aqua)'
+purified water,Water (Aqua),common,
+distilled water,Water (Aqua),common,
+deionized water,Water (Aqua),common,
+di water,Water (Aqua),common,
+spring water,Water (Aqua),common,
+filtered water,Water (Aqua),common,
+glycerin,Glycerin,inci,
+vegetable glycerin,Glycerin,common,
+glycerine,Glycerin,common,
+tallow,Tallow,inci,
+beef tallow,Tallow,common,
+bison tallow,Tallow,common,
+lard,Lard,inci,
+sodium tallowate,Sodium Tallowate,inci,
+sodium olivate,Sodium Olivate,inci,
+sodium cocoate,Sodium Cocoate,inci,
+sodium palmate,Sodium Palmate,inci,
+sodium shea butterate,Sodium Shea Butterate,inci,
+sodium castorate,Sodium Castorate,inci,
+sodium lardate,Sodium Lardate,inci,
+saponified olive oil,Sodium Olivate,common,For lye soap
+saponified coconut oil,Sodium Cocoate,common,For lye soap
+saponified palm oil,Sodium Palmate,common,For lye soap
+saponified tallow,Sodium Tallowate,common,For lye soap
+saponified castor oil,Sodium Castorate,common,For lye soap
+saponified shea butter,Sodium Shea Butterate,common,For lye soap
+olive oil,Olea Europaea (Olive) Fruit Oil,common,
+olea europaea (olive) fruit oil,Olea Europaea (Olive) Fruit Oil,inci,
+coconut oil,Cocos Nucifera (Coconut) Oil,common,
+fractionated coconut oil,Caprylic/Capric Triglyceride,common,
+cocos nucifera (coconut) oil,Cocos Nucifera (Coconut) Oil,inci,
+caprylic/capric triglyceride,Caprylic/Capric Triglyceride,inci,
+palm oil,Elaeis Guineensis (Palm) Oil,common,
+castor oil,Ricinus Communis (Castor) Seed Oil,common,
+ricinus communis (castor) seed oil,Ricinus Communis (Castor) Seed Oil,inci,
+sweet almond oil,Prunus Amygdalus Dulcis (Sweet Almond) Oil,common,
+almond oil,Prunus Amygdalus Dulcis (Sweet Almond) Oil,common,
+prunus amygdalus dulcis (sweet almond) oil,Prunus Amygdalus Dulcis (Sweet Almond) Oil,inci,
+apricot oil,Prunus Armeniaca (Apricot) Kernel Oil,common,
+apricot kernel oil,Prunus Armeniaca (Apricot) Kernel Oil,common,
+avocado oil,Persea Gratissima (Avocado) Oil,common,
+jojoba oil,Simmondsia Chinensis (Jojoba) Seed Oil,common,
+jojoba,Simmondsia Chinensis (Jojoba) Seed Oil,common,
+simmondsia chinensis (jojoba) seed oil,Simmondsia Chinensis (Jojoba) Seed Oil,inci,
+grapeseed oil,Vitis Vinifera (Grape) Seed Oil,common,
+grape seed oil,Vitis Vinifera (Grape) Seed Oil,common,
+vitis vinifera (grape) seed oil,Vitis Vinifera (Grape) Seed Oil,inci,
+sunflower oil,Helianthus Annuus (Sunflower) Seed Oil,common,
+helianthus annuus (sunflower) seed oil,Helianthus Annuus (Sunflower) Seed Oil,inci,
+argan oil,Argania Spinosa Kernel Oil,common,
+rosehip oil,Rosa Canina Fruit Oil,common,
+tamanu oil,Calophyllum Inophyllum Seed Oil,common,
+hemp seed oil,Cannabis Sativa Seed Oil,common,
+hempseed oil,Cannabis Sativa Seed Oil,common,
+rice bran oil,Oryza Sativa (Rice) Bran Oil,common,
+sesame oil,Sesamum Indicum (Sesame) Seed Oil,common,
+emu oil,Emu Oil,inci,
+shea butter,Butyrospermum Parkii (Shea) Butter,common,
+butyrospermum parkii (shea) butter,Butyrospermum Parkii (Shea) Butter,inci,
+cocoa butter,Theobroma Cacao (Cocoa) Seed Butter,common,
+cacao butter,Theobroma Cacao (Cocoa) Seed Butter,common,
+theobroma cacao (cocoa) seed butter,Theobroma Cacao (Cocoa) Seed Butter,inci,
+mango butter,Mangifera Indica (Mango) Seed Butter,common,
+mangifera indica (mango) seed butter,Mangifera Indica (Mango) Seed Butter,inci,
+kokum butter,Garcinia Indica Seed Butter,common,
+beeswax,Cera Alba (Beeswax),common,
+bees wax,Cera Alba (Beeswax),common,
+cera alba,Cera Alba (Beeswax),inci,
+candelilla wax,Euphorbia Cerifera (Candelilla) Wax,common,
+carnauba wax,Copernicia Cerifera (Carnauba) Wax,common,
+honey,Mel (Honey),common,
+mel,Mel (Honey),inci,
+goat milk,Goat Milk,inci,
+goat's milk,Goat Milk,common,
+goats milk,Goat Milk,common,
+oatmeal,Avena Sativa (Oat) Kernel Flour,common,Use Meal or Flour to match the grind
+colloidal oatmeal,Avena Sativa (Oat) Kernel Flour,common,Also an OTC skin protectant: watch the claims
+oats,Avena Sativa (Oat) Kernel Meal,common,
+aloe,Aloe Barbadensis Leaf Juice,common,
+aloe vera,Aloe Barbadensis Leaf Juice,common,
+aloe vera gel,Aloe Barbadensis Leaf Juice,common,
+sugar,Sucrose,common,
+brown sugar,Sucrose,common,
+cane sugar,Sucrose,common,
+sucrose,Sucrose,inci,
+sea salt,Sodium Chloride,common,Or Maris Sal
+salt,Sodium Chloride,common,
+sodium chloride,Sodium Chloride,inci,
+baking soda,Sodium Bicarbonate,common,
+sodium bicarbonate,Sodium Bicarbonate,inci,
+arrowroot powder,Maranta Arundinacea Root Powder,common,
+cornstarch,Zea Mays (Corn) Starch,common,
+kaolin clay,Kaolin,common,
+white clay,Kaolin,common,
+kaolin,Kaolin,inci,
+bentonite clay,Bentonite,common,
+bentonite,Bentonite,inci,
+activated charcoal,Charcoal Powder,common,
+lavender essential oil,Lavandula Angustifolia (Lavender) Oil,common,
+lavender oil,Lavandula Angustifolia (Lavender) Oil,common,
+lavandula angustifolia (lavender) oil,Lavandula Angustifolia (Lavender) Oil,inci,
+tea tree oil,Melaleuca Alternifolia (Tea Tree) Leaf Oil,common,
+tea tree essential oil,Melaleuca Alternifolia (Tea Tree) Leaf Oil,common,
+peppermint essential oil,Mentha Piperita (Peppermint) Oil,common,
+peppermint oil,Mentha Piperita (Peppermint) Oil,common,
+mentha piperita (peppermint) oil,Mentha Piperita (Peppermint) Oil,inci,
+orange essential oil,Citrus Aurantium Dulcis (Orange) Peel Oil,common,
+sweet orange essential oil,Citrus Aurantium Dulcis (Orange) Peel Oil,common,
+orange oil,Citrus Aurantium Dulcis (Orange) Peel Oil,common,
+lemon essential oil,Citrus Limon (Lemon) Peel Oil,common,
+eucalyptus essential oil,Eucalyptus Globulus Leaf Oil,common,
+eucalyptus oil,Eucalyptus Globulus Leaf Oil,common,
+rosemary essential oil,Rosmarinus Officinalis (Rosemary) Leaf Oil,common,
+rosemary oil,Rosmarinus Officinalis (Rosemary) Leaf Oil,common,
+cedarwood essential oil,Juniperus Virginiana (Cedarwood) Oil,common,
+frankincense essential oil,Boswellia Carterii Oil,common,
+myrrh,Commiphora Myrrha Resin Extract,common,
+calendula,Calendula Officinalis Flower Extract,common,
+calendula extract,Calendula Officinalis Flower Extract,common,
+calendula officinalis flower extract,Calendula Officinalis Flower Extract,inci,
+chamomile extract,Chamomilla Recutita (Matricaria) Flower Extract,common,
+rose extract,Rosa Damascena Flower Extract,common,
+turmeric,Curcuma Longa (Turmeric) Root Powder,common,
+cetearyl alcohol,Cetearyl Alcohol,inci,
+cetyl alcohol,Cetyl Alcohol,inci,
+stearic acid,Stearic Acid,inci,
+glyceryl stearate,Glyceryl Stearate,inci,
+lecithin,Lecithin,inci,
+tocopherol,Tocopherol,inci,
+phenoxyethanol,Phenoxyethanol,inci,
+ethylhexylglycerin,Ethylhexylglycerin,inci,
+sorbitol,Sorbitol,inci,
+fragrance,Fragrance,inci,US label name. 'Fragrance (Parfum)' is fine
+parfum,Fragrance (Parfum),common,FDA does not accept 'Parfum' alone on a US label
+flavor,Flavor,inci,
+mica,Mica,inci,Color additive
+hyaluronic acid,Hyaluronic Acid,inci,
+sodium hyaluronate,Sodium Hyaluronate,inci,
+kojic acid,Kojic Acid,inci,
+sodium laureth sulfate,Sodium Laureth Sulfate,inci,A detergent: a bar made with it is not true soap
+disodium lauryl sulfosuccinate,Disodium Lauryl Sulfosuccinate,inci,A detergent
+optiphen,"Phenoxyethanol, Caprylyl Glycol",trade,Optiphen is a brand name: list what is in it
+optiphen plus,"Phenoxyethanol, Caprylyl Glycol, Sorbic Acid",trade,
+liquid germall plus,"Propylene Glycol, Diazolidinyl Urea, Iodopropynyl Butylcarbamate",trade,
+germall plus,"Propylene Glycol, Diazolidinyl Urea, Iodopropynyl Butylcarbamate",trade,
+germaben ii,"Propylene Glycol, Diazolidinyl Urea, Methylparaben, Propylparaben",trade,
+leucidal,Leuconostoc/Radish Root Ferment Filtrate,trade,
+leucidal liquid,Leuconostoc/Radish Root Ferment Filtrate,trade,
+geogard ultra,"Gluconolactone, Sodium Benzoate",trade,
+geogard 221,"Dehydroacetic Acid, Benzyl Alcohol",trade,
+cosmocil cq,Polyaminopropyl Biguanide,trade,
+phenonip,"Phenoxyethanol, Methylparaben, Ethylparaben, Propylparaben, Butylparaben",trade,
+polawax,"Cetearyl Alcohol, Polysorbate 60",trade,
+emulsifying wax,"Cetearyl Alcohol, Polysorbate 60 (check your supplier's sheet)",trade,'Emulsifying wax' is a blend: list its parts
+e-wax,"Cetearyl Alcohol, Polysorbate 60 (check your supplier's sheet)",trade,
+btms,"Behentrimonium Methosulfate, Cetyl Alcohol, Butylene Glycol (check your supplier's sheet)",trade,
+btms-50,"Behentrimonium Methosulfate, Cetyl Alcohol, Butylene Glycol",trade,
+btms-25,"Behentrimonium Methosulfate, Cetearyl Alcohol",trade,
+olivem 1000,"Cetearyl Olivate, Sorbitan Olivate",trade,
+vitamin e,Tocopherol,trade,
+vitamin e oil,Tocopherol,trade,
+vitamin c,Ascorbic Acid,trade,
+msm,Dimethyl Sulfone,trade,
+essential oils,,generic,Name each essential oil
+essential oil,,generic,Name the essential oil
+essential oil blend,,generic,Name each essential oil
+blended oils,,generic,Name each oil
+oil blend,,generic,Name each oil
+oils,,generic,Name each oil
+nut butter,,generic,Name the nut butter
+butters,,generic,Name each butter
+botanicals,,generic,Name each plant ingredient
+botanical extracts,,generic,Name each extract
+herbs,,generic,Name each herb
+fragrant oils,,generic,Write Fragrance
+fragrance oils,,generic,Write Fragrance
+scent oil,,generic,Write Fragrance
+emulsifier,,unnamed,Name the emulsifier
+emulsifiers,,unnamed,Name the emulsifiers
+preservative,,unnamed,Name the preservative
+preservatives,,unnamed,Name the preservatives
+stabilizer,,unnamed,Name the stabilizer
+thickener,,unnamed,Name the thickener
+additives,,unnamed,Name each additive
+colorants,,unnamed,Name each color additive
+sodium hydroxide,Sodium Hydroxide,raw_material,Lye is used up in true soap: list the soap salts instead
+lye,Sodium Hydroxide,raw_material,Lye is used up in true soap: list the soap salts instead
+potassium hydroxide,Potassium Hydroxide,raw_material,Used up in true liquid soap: list the soap salts instead
+salicylic acid,Salicylic Acid,drug_active,OTC acne drug active
+benzoyl peroxide,Benzoyl Peroxide,drug_active,OTC acne drug active
+sulfur,Sulfur,drug_active,OTC acne / dandruff drug active
+resorcinol,Resorcinol,drug_active,OTC acne drug active
+hydrocortisone,Hydrocortisone,drug_active,OTC anti-itch drug active
+lidocaine,Lidocaine,drug_active,OTC pain relief drug active
+benzocaine,Benzocaine,drug_active,OTC pain relief drug active
+pramoxine,Pramoxine Hydrochloride,drug_active,OTC anti-itch drug active
+coal tar,Coal Tar,drug_active,OTC psoriasis / dandruff drug active
+pyrithione zinc,Zinc Pyrithione,drug_active,OTC dandruff drug active
+zinc pyrithione,Zinc Pyrithione,drug_active,OTC dandruff drug active
+minoxidil,Minoxidil,drug_active,Hair regrowth drug
+adapalene,Adapalene,drug_active,Acne drug
+hydroquinone,Hydroquinone,drug_active,Skin bleaching drug
+avobenzone,Avobenzone,drug_active,Sunscreen active
+oxybenzone,Benzophenone-3,drug_active,Sunscreen active
+octinoxate,Ethylhexyl Methoxycinnamate,drug_active,Sunscreen active
+homosalate,Homosalate,drug_active,Sunscreen active
+octocrylene,Octocrylene,drug_active,Sunscreen active
+octisalate,Ethylhexyl Salicylate,drug_active,Sunscreen active
