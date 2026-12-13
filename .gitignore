@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+
+# Virtual environment (uv recreates it from uv.lock)
+.venv
+
+# Secrets: never commit these
+.env
+
+# Run logs (cost/latency per check)
+logs/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
+# Marketplace photos are private study data (see data/phase0/README.md).
+# Re-create them with data/phase0/download_label_photos.py instead of committing them.
+data/phase0/label_photos/
+
+# ---- Kept private: never pushed to the public repo ----
+# Real shop data (shop names, listing links, label texts) from Phase 0. Don't name the
+# shops publicly (see data/phase0/README.md on your PC).
+data/phase0/
+data/phase1/
+# Eval datasets and saved results quote those real labels.
+evals/datasets/
+evals/results/
+# Lessons and notes stay on your PC.
+docs/
+# Built from data/inci/inci_names.csv on first use.
+data/inci/*.sqlite
